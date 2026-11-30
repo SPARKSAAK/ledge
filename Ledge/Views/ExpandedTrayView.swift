@@ -1,11 +1,12 @@
 import SwiftUI
 
 /// Expanded notch tray displaying the active pre-event alert banner, upcoming calendar events,
-/// and due/overdue to-do reminders.
+/// due/overdue to-do reminders, and conditional Now Playing controls when `.playing`.
 struct ExpandedTrayView: View {
     @Bindable var coordinator: NotchCoordinator
     let calendarService: CalendarService
     let todoService: TodoService
+    let nowPlayingService: NowPlayingService
     let metrics: NotchDisplayMetrics
     let onKeyFocusChange: (Bool) -> Void
 
@@ -57,6 +58,16 @@ struct ExpandedTrayView: View {
                 todoService: todoService,
                 onKeyFocusChange: onKeyFocusChange
             )
+
+            if nowPlayingService.playbackState == .playing,
+               nowPlayingService.activeTrack != nil {
+                Rectangle()
+                    .fill(Color.white.opacity(0.07))
+                    .frame(height: 0.5)
+
+                NowPlayingStripView(nowPlayingService: nowPlayingService)
+                    .transition(.opacity)
+            }
 
             Spacer(minLength: 0)
         }

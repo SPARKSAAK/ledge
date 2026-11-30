@@ -37,6 +37,7 @@ targets:
         NSCalendarsUsageDescription: "Ledge displays your upcoming meetings and 15-minute pre-event alerts in the notch."
         NSRemindersFullAccessUsageDescription: "Ledge displays your due and overdue reminders in the notch and lets you check them off inline."
         NSRemindersUsageDescription: "Ledge displays your due and overdue reminders in the notch and lets you check them off inline."
+        NSAppleEventsUsageDescription: "Ledge reads playback state and controls already-running Apple Music or Spotify from the notch."
         NSPrincipalClass: NSApplication
     settings:
       base:

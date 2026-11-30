@@ -11,10 +11,12 @@
 		0E62088F029A35E97453AD0B /* NotchCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = C332CC751B901565D3AF8A97 /* NotchCoordinator.swift */; };
 		0ED71F249D35F3214A71C050 /* NotchGeometryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6992FEC4E59CCC6A6D7DEBB4 /* NotchGeometryTests.swift */; };
 		1957603FAA5421D5C7C3CD2C /* NotchPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2785F642A73F2364589AF64 /* NotchPanel.swift */; };
+		2ECD3C94B926C7204550877B /* NowPlayingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0BB1234842164E1292C48E0 /* NowPlayingService.swift */; };
 		306E9355DC71F9CC9DB15E8F /* NotchShape.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC6765C87E9A8652BCE9F9F3 /* NotchShape.swift */; };
 		4A0B5A03F7C5AABC5D676C89 /* ExpandedTrayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95AD8677E1A555C9ACCFF28E /* ExpandedTrayView.swift */; };
 		63EF704FF2A698BE15F0A156 /* NotchPriorityResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B4FF2D489512F15A1766D26 /* NotchPriorityResolver.swift */; };
 		7B4F1FF9EF5F5CFF3D1B2761 /* ClosedWingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18753257918E6EF1335366E9 /* ClosedWingView.swift */; };
+		8FC46A9AB6D367E30905CD10 /* NowPlayingServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 610D9ED93558186048F50EF9 /* NowPlayingServiceTests.swift */; };
 		985517AB03F2E3E9D3ADBD78 /* TodoSectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D47E73A8893A39DB4C444FA2 /* TodoSectionView.swift */; };
 		C205536B3244AA0608C0DCDE /* CalendarSectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16645E30CBE816599F3BD1D1 /* CalendarSectionView.swift */; };
 		C9169E10D662F77D37113C0B /* CalendarService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF841A54307755613B9E1F67 /* CalendarService.swift */; };
@@ -25,6 +27,7 @@
 		EED4A9143B61FA9566458B81 /* MeetingURLParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 208732E0BFD904A141E75804 /* MeetingURLParserTests.swift */; };
 		F2793A03E1B5F19F71931483 /* AlertSchedulerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB6BDCD576B23B9C2328B2F1 /* AlertSchedulerTests.swift */; };
 		F5817A4ECB1F4E6C03058A72 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0F3F41375BA0F9516BE57A4 /* AppDelegate.swift */; };
+		F843BCDDFE8D49AE513D75EC /* NowPlayingStripView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09A1127090D6468219EC2115 /* NowPlayingStripView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -38,6 +41,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		09A1127090D6468219EC2115 /* NowPlayingStripView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlayingStripView.swift; sourceTree = "<group>"; };
 		0B4FF2D489512F15A1766D26 /* NotchPriorityResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchPriorityResolver.swift; sourceTree = "<group>"; };
 		10AFF2D0DCCB90E616682FB4 /* NotchContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchContainerView.swift; sourceTree = "<group>"; };
 		16645E30CBE816599F3BD1D1 /* CalendarSectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarSectionView.swift; sourceTree = "<group>"; };
@@ -48,8 +52,10 @@
 		424A4DC598E9B15A131C3BFE /* LedgeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgeApp.swift; sourceTree = "<group>"; };
 		42F469884A01834A711BC31F /* Ledge.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Ledge.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		55C5F9A2205FB2A11BF542B5 /* NotchPriorityResolverTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchPriorityResolverTests.swift; sourceTree = "<group>"; };
+		610D9ED93558186048F50EF9 /* NowPlayingServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlayingServiceTests.swift; sourceTree = "<group>"; };
 		6992FEC4E59CCC6A6D7DEBB4 /* NotchGeometryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchGeometryTests.swift; sourceTree = "<group>"; };
 		95AD8677E1A555C9ACCFF28E /* ExpandedTrayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpandedTrayView.swift; sourceTree = "<group>"; };
+		A0BB1234842164E1292C48E0 /* NowPlayingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlayingService.swift; sourceTree = "<group>"; };
 		BC6765C87E9A8652BCE9F9F3 /* NotchShape.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchShape.swift; sourceTree = "<group>"; };
 		BF841A54307755613B9E1F67 /* CalendarService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarService.swift; sourceTree = "<group>"; };
 		C0F3F41375BA0F9516BE57A4 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -108,6 +114,7 @@
 				18753257918E6EF1335366E9 /* ClosedWingView.swift */,
 				95AD8677E1A555C9ACCFF28E /* ExpandedTrayView.swift */,
 				10AFF2D0DCCB90E616682FB4 /* NotchContainerView.swift */,
+				09A1127090D6468219EC2115 /* NowPlayingStripView.swift */,
 				D47E73A8893A39DB4C444FA2 /* TodoSectionView.swift */,
 			);
 			path = Views;
@@ -117,6 +124,7 @@
 			isa = PBXGroup;
 			children = (
 				BF841A54307755613B9E1F67 /* CalendarService.swift */,
+				A0BB1234842164E1292C48E0 /* NowPlayingService.swift */,
 				1E2A69773D915BC66B7F0BAF /* TodoService.swift */,
 			);
 			path = Services;
@@ -147,6 +155,7 @@
 				208732E0BFD904A141E75804 /* MeetingURLParserTests.swift */,
 				6992FEC4E59CCC6A6D7DEBB4 /* NotchGeometryTests.swift */,
 				55C5F9A2205FB2A11BF542B5 /* NotchPriorityResolverTests.swift */,
+				610D9ED93558186048F50EF9 /* NowPlayingServiceTests.swift */,
 			);
 			path = LedgeTests;
 			sourceTree = "<group>";
@@ -243,6 +252,8 @@
 				63EF704FF2A698BE15F0A156 /* NotchPriorityResolver.swift in Sources */,
 				306E9355DC71F9CC9DB15E8F /* NotchShape.swift in Sources */,
 				DFC6D51D19E31F686CBC7C00 /* NotchWindowController.swift in Sources */,
+				2ECD3C94B926C7204550877B /* NowPlayingService.swift in Sources */,
+				F843BCDDFE8D49AE513D75EC /* NowPlayingStripView.swift in Sources */,
 				985517AB03F2E3E9D3ADBD78 /* TodoSectionView.swift in Sources */,
 				D56433E532E2A382079AD85E /* TodoService.swift in Sources */,
 			);
@@ -256,6 +267,7 @@
 				EED4A9143B61FA9566458B81 /* MeetingURLParserTests.swift in Sources */,
 				0ED71F249D35F3214A71C050 /* NotchGeometryTests.swift in Sources */,
 				09793CF5DA1873127494EB3D /* NotchPriorityResolverTests.swift in Sources */,
+				8FC46A9AB6D367E30905CD10 /* NowPlayingServiceTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

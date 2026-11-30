@@ -65,7 +65,8 @@ struct NotchDisplayMetrics: Equatable {
         for state: NotchCoordinator.NotchState,
         hasActiveAlert: Bool = false,
         upcomingCount: Int = 0,
-        todoCount: Int = 0
+        todoCount: Int = 0,
+        hasNowPlaying: Bool = false
     ) -> CGSize {
         switch state {
         case .idle:
@@ -84,7 +85,11 @@ struct NotchDisplayMetrics: Equatable {
             let calRowsHeight: CGFloat = CGFloat(max(1, min(3, upcomingCount))) * 28
             let todoRowsHeight: CGFloat = CGFloat(max(1, min(4, todoCount))) * 26
             let todoSectionChrome: CGFloat = 68
-            let totalHeight = min(340, max(220, topOffset + 96 + alertHeight + calRowsHeight + todoSectionChrome + todoRowsHeight))
+            let nowPlayingHeight: CGFloat = hasNowPlaying ? 58 : 0
+            let totalHeight = min(
+                360,
+                max(220, topOffset + 96 + alertHeight + calRowsHeight + todoSectionChrome + todoRowsHeight + nowPlayingHeight)
+            )
             return CGSize(width: 400, height: totalHeight)
         }
     }
@@ -121,6 +126,7 @@ final class NotchWindowController {
     private let coordinator: NotchCoordinator
     private let calendarService: CalendarService
     private let todoService: TodoService
+    private let nowPlayingService: NowPlayingService
     private let panel: NotchPanel
     private let containerView: NotchHostingContainerView
     private var hostingView: NSHostingView<NotchContainerView>?
@@ -134,11 +140,13 @@ final class NotchWindowController {
     init(
         coordinator: NotchCoordinator,
         calendarService: CalendarService,
-        todoService: TodoService
+        todoService: TodoService,
+        nowPlayingService: NowPlayingService
     ) {
         self.coordinator = coordinator
         self.calendarService = calendarService
         self.todoService = todoService
+        self.nowPlayingService = nowPlayingService
         self.panel = NotchPanel(
             contentRect: CGRect(origin: .zero, size: Self.maxPanelSize)
         )
@@ -216,6 +224,7 @@ final class NotchWindowController {
             coordinator: coordinator,
             calendarService: calendarService,
             todoService: todoService,
+            nowPlayingService: nowPlayingService,
             metrics: currentMetrics,
             onKeyFocusChange: { [weak self] allow in
                 self?.setAllowsKeyFocus(allow)
@@ -234,6 +243,7 @@ final class NotchWindowController {
             coordinator: coordinator,
             calendarService: calendarService,
             todoService: todoService,
+            nowPlayingService: nowPlayingService,
             metrics: currentMetrics,
             onKeyFocusChange: { [weak self] allow in
                 self?.setAllowsKeyFocus(allow)
@@ -286,7 +296,8 @@ final class NotchWindowController {
                     for: coordinator.state,
                     hasActiveAlert: calendarService.activeAlertEvent != nil,
                     upcomingCount: calendarService.upcomingEvents.count,
-                    todoCount: todoService.items.count
+                    todoCount: todoService.items.count,
+                    hasNowPlaying: nowPlayingService.playbackState == .playing && nowPlayingService.activeTrack != nil
                 )
             }
         } else {
@@ -294,7 +305,8 @@ final class NotchWindowController {
                 for: coordinator.state,
                 hasActiveAlert: calendarService.activeAlertEvent != nil,
                 upcomingCount: calendarService.upcomingEvents.count,
-                todoCount: todoService.items.count
+                todoCount: todoService.items.count,
+                hasNowPlaying: nowPlayingService.playbackState == .playing && nowPlayingService.activeTrack != nil
             )
         }
 

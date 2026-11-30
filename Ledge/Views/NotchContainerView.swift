@@ -6,17 +6,23 @@ struct NotchContainerView: View {
     @Bindable var coordinator: NotchCoordinator
     let calendarService: CalendarService
     let todoService: TodoService
+    let nowPlayingService: NowPlayingService
     let metrics: NotchDisplayMetrics
     let onKeyFocusChange: (Bool) -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private var hasNowPlaying: Bool {
+        nowPlayingService.playbackState == .playing && nowPlayingService.activeTrack != nil
+    }
 
     private var currentSize: CGSize {
         metrics.contentSize(
             for: coordinator.state,
             hasActiveAlert: calendarService.activeAlertEvent != nil,
             upcomingCount: calendarService.upcomingEvents.count,
-            todoCount: todoService.items.count
+            todoCount: todoService.items.count,
+            hasNowPlaying: hasNowPlaying
         )
     }
 
@@ -83,6 +89,7 @@ struct NotchContainerView: View {
         .animation(transitionAnimation, value: coordinator.state)
         .animation(transitionAnimation, value: calendarService.activeAlertEvent != nil)
         .animation(transitionAnimation, value: todoService.items.count)
+        .animation(.easeOut(duration: 0.25), value: hasNowPlaying)
     }
 
     @ViewBuilder
@@ -94,6 +101,7 @@ struct NotchContainerView: View {
             ClosedWingView(
                 calendarService: calendarService,
                 todoService: todoService,
+                nowPlayingService: nowPlayingService,
                 metrics: metrics
             )
             .transition(.opacity)
@@ -102,6 +110,7 @@ struct NotchContainerView: View {
                 coordinator: coordinator,
                 calendarService: calendarService,
                 todoService: todoService,
+                nowPlayingService: nowPlayingService,
                 metrics: metrics,
                 onKeyFocusChange: onKeyFocusChange
             )

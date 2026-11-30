@@ -32,6 +32,8 @@
 	<string>Ledge displays your due and overdue reminders in the notch and lets you check them off inline.</string>
 	<key>NSRemindersUsageDescription</key>
 	<string>Ledge displays your due and overdue reminders in the notch and lets you check them off inline.</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Ledge reads playback state and controls already-running Apple Music or Spotify from the notch.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 </dict>

@@ -7,6 +7,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     let coordinator = NotchCoordinator()
     lazy var calendarService = CalendarService(eventStore: sharedEventStore)
     lazy var todoService = TodoService(eventStore: sharedEventStore)
+    let nowPlayingService = NowPlayingService()
     private var windowController: NotchWindowController?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -18,14 +19,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         todoService.onDueAlertChanged = { [weak coordinator] item in
             coordinator?.updateTodoAlert(item)
         }
+        nowPlayingService.onStateChanged = { [weak coordinator] track in
+            coordinator?.updateNowPlaying(track)
+        }
 
         calendarService.start()
         todoService.start()
+        nowPlayingService.start()
 
         let controller = NotchWindowController(
             coordinator: coordinator,
             calendarService: calendarService,
-            todoService: todoService
+            todoService: todoService,
+            nowPlayingService: nowPlayingService
         )
         controller.show()
         self.windowController = controller
@@ -34,6 +40,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationWillTerminate(_ notification: Notification) {
         calendarService.teardown()
         todoService.teardown()
+        nowPlayingService.teardown()
         windowController?.teardown()
     }
 }

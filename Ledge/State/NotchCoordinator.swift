@@ -17,6 +17,7 @@ final class NotchCoordinator {
     /// Tracks whether an unacknowledged alert (or manual test wing alert) is active.
     private(set) var activeAlertEventID: String?
     private(set) var activeTodoAlertID: String?
+    private(set) var hasActiveNowPlaying: Bool = false
     var hasPlaceholderWingAlert: Bool = false
     var isEditingTodo: Bool = false
 
@@ -40,7 +41,21 @@ final class NotchCoordinator {
     }
 
     var collapsedState: NotchState {
-        (activeAlertEventID != nil || activeTodoAlertID != nil || hasPlaceholderWingAlert) ? .wingAlert : .idle
+        (activeAlertEventID != nil || activeTodoAlertID != nil || hasActiveNowPlaying || hasPlaceholderWingAlert)
+            ? .wingAlert
+            : .idle
+    }
+
+    /// Updates the coordinator when `NowPlayingService` transitions to or from `.playing`.
+    func updateNowPlaying(_ track: NowPlayingTrack?) {
+        hasActiveNowPlaying = (track != nil)
+        if track != nil {
+            if state == .idle {
+                state = .wingAlert
+            }
+        } else if state == .wingAlert && collapsedState == .idle {
+            state = .idle
+        }
     }
 
     /// Updates the coordinator when `TodoService` surfaces or clears a due/overdue reminder.
