@@ -1,0 +1,26 @@
+# Xcode & Swift
+.DS_Store
+*.xcuserstate
+*.xcuserdatad/
+DerivedData/
+.build/
+.swiftpm/
+Packages/
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.app
+*.dmg
+
+# Build & Logs
+build/
+*.log
+
+# Environment & Secrets
+.env
+.env.local
+*.p12
+*.mobileprovision
+
+# Antigravity local state (keep GEMINI.md and .agent/ tracked)
+.gemini/
