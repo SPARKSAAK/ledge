@@ -35,6 +35,8 @@ targets:
         LSUIElement: true
         NSCalendarsFullAccessUsageDescription: "Ledge displays your upcoming meetings and 15-minute pre-event alerts in the notch."
         NSCalendarsUsageDescription: "Ledge displays your upcoming meetings and 15-minute pre-event alerts in the notch."
+        NSRemindersFullAccessUsageDescription: "Ledge displays your due and overdue reminders in the notch and lets you check them off inline."
+        NSRemindersUsageDescription: "Ledge displays your due and overdue reminders in the notch and lets you check them off inline."
         NSPrincipalClass: NSApplication
     settings:
       base:

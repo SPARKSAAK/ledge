@@ -64,7 +64,8 @@ struct NotchDisplayMetrics: Equatable {
     func contentSize(
         for state: NotchCoordinator.NotchState,
         hasActiveAlert: Bool = false,
-        upcomingCount: Int = 0
+        upcomingCount: Int = 0,
+        todoCount: Int = 0
     ) -> CGSize {
         switch state {
         case .idle:
@@ -80,8 +81,10 @@ struct NotchDisplayMetrics: Equatable {
         case .expanded:
             let topOffset: CGFloat = isFloatingPill ? 2 : max(16, notchHeight - 10)
             let alertHeight: CGFloat = hasActiveAlert ? 58 : 0
-            let rowsHeight: CGFloat = CGFloat(max(1, min(3, upcomingCount))) * 28
-            let totalHeight = min(340, max(180, topOffset + 96 + alertHeight + rowsHeight))
+            let calRowsHeight: CGFloat = CGFloat(max(1, min(3, upcomingCount))) * 28
+            let todoRowsHeight: CGFloat = CGFloat(max(1, min(4, todoCount))) * 26
+            let todoSectionChrome: CGFloat = 68
+            let totalHeight = min(340, max(220, topOffset + 96 + alertHeight + calRowsHeight + todoSectionChrome + todoRowsHeight))
             return CGSize(width: 400, height: totalHeight)
         }
     }
@@ -117,6 +120,7 @@ final class NotchWindowController {
 
     private let coordinator: NotchCoordinator
     private let calendarService: CalendarService
+    private let todoService: TodoService
     private let panel: NotchPanel
     private let containerView: NotchHostingContainerView
     private var hostingView: NSHostingView<NotchContainerView>?
@@ -127,9 +131,14 @@ final class NotchWindowController {
     private var globalMouseMonitor: Any?
     private var localMouseMonitor: Any?
 
-    init(coordinator: NotchCoordinator, calendarService: CalendarService) {
+    init(
+        coordinator: NotchCoordinator,
+        calendarService: CalendarService,
+        todoService: TodoService
+    ) {
         self.coordinator = coordinator
         self.calendarService = calendarService
+        self.todoService = todoService
         self.panel = NotchPanel(
             contentRect: CGRect(origin: .zero, size: Self.maxPanelSize)
         )
@@ -149,6 +158,18 @@ final class NotchWindowController {
 
     func show() {
         panel.orderFrontRegardless()
+    }
+
+    /// Temporarily grants or revokes key-window focus for the inline `+ Add to-do` input.
+    func setAllowsKeyFocus(_ allow: Bool) {
+        panel.allowsKeyWindowFocus = allow
+        coordinator.isEditingTodo = allow
+        if allow {
+            NSApp.activate(ignoringOtherApps: true)
+            panel.makeKeyAndOrderFront(nil)
+        } else {
+            panel.resignKey()
+        }
     }
 
     func teardown() {
@@ -194,7 +215,11 @@ final class NotchWindowController {
         let rootView = NotchContainerView(
             coordinator: coordinator,
             calendarService: calendarService,
-            metrics: currentMetrics
+            todoService: todoService,
+            metrics: currentMetrics,
+            onKeyFocusChange: { [weak self] allow in
+                self?.setAllowsKeyFocus(allow)
+            }
         )
         let hosting = NSHostingView(rootView: rootView)
         hosting.frame = containerView.bounds
@@ -208,7 +233,11 @@ final class NotchWindowController {
         hostingView?.rootView = NotchContainerView(
             coordinator: coordinator,
             calendarService: calendarService,
-            metrics: currentMetrics
+            todoService: todoService,
+            metrics: currentMetrics,
+            onKeyFocusChange: { [weak self] allow in
+                self?.setAllowsKeyFocus(allow)
+            }
         )
     }
 
@@ -256,14 +285,16 @@ final class NotchWindowController {
                 size = currentMetrics.contentSize(
                     for: coordinator.state,
                     hasActiveAlert: calendarService.activeAlertEvent != nil,
-                    upcomingCount: calendarService.upcomingEvents.count
+                    upcomingCount: calendarService.upcomingEvents.count,
+                    todoCount: todoService.items.count
                 )
             }
         } else {
             size = currentMetrics.contentSize(
                 for: coordinator.state,
                 hasActiveAlert: calendarService.activeAlertEvent != nil,
-                upcomingCount: calendarService.upcomingEvents.count
+                upcomingCount: calendarService.upcomingEvents.count,
+                todoCount: todoService.items.count
             )
         }
 

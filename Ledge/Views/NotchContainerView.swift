@@ -5,7 +5,9 @@ import SwiftUI
 struct NotchContainerView: View {
     @Bindable var coordinator: NotchCoordinator
     let calendarService: CalendarService
+    let todoService: TodoService
     let metrics: NotchDisplayMetrics
+    let onKeyFocusChange: (Bool) -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -13,7 +15,8 @@ struct NotchContainerView: View {
         metrics.contentSize(
             for: coordinator.state,
             hasActiveAlert: calendarService.activeAlertEvent != nil,
-            upcomingCount: calendarService.upcomingEvents.count
+            upcomingCount: calendarService.upcomingEvents.count,
+            todoCount: todoService.items.count
         )
     }
 
@@ -65,6 +68,7 @@ struct NotchContainerView: View {
             )
             .contentShape(shape)
             .onTapGesture {
+                guard !coordinator.isEditingTodo else { return }
                 coordinator.toggleExpanded()
             }
             .padding(.top, metrics.topInset)
@@ -78,6 +82,7 @@ struct NotchContainerView: View {
         )
         .animation(transitionAnimation, value: coordinator.state)
         .animation(transitionAnimation, value: calendarService.activeAlertEvent != nil)
+        .animation(transitionAnimation, value: todoService.items.count)
     }
 
     @ViewBuilder
@@ -86,13 +91,19 @@ struct NotchContainerView: View {
         case .idle:
             Color.clear
         case .wingAlert:
-            ClosedWingView(calendarService: calendarService, metrics: metrics)
-                .transition(.opacity)
+            ClosedWingView(
+                calendarService: calendarService,
+                todoService: todoService,
+                metrics: metrics
+            )
+            .transition(.opacity)
         case .expanded:
             ExpandedTrayView(
                 coordinator: coordinator,
                 calendarService: calendarService,
-                metrics: metrics
+                todoService: todoService,
+                metrics: metrics,
+                onKeyFocusChange: onKeyFocusChange
             )
             .transition(.opacity)
         }

@@ -28,6 +28,10 @@
 	<string>Ledge displays your upcoming meetings and 15-minute pre-event alerts in the notch.</string>
 	<key>NSCalendarsUsageDescription</key>
 	<string>Ledge displays your upcoming meetings and 15-minute pre-event alerts in the notch.</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>Ledge displays your due and overdue reminders in the notch and lets you check them off inline.</string>
+	<key>NSRemindersUsageDescription</key>
+	<string>Ledge displays your due and overdue reminders in the notch and lets you check them off inline.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 </dict>

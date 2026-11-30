@@ -8,13 +8,15 @@ struct LedgeApp: App {
         MenuBarExtra("Ledge", systemImage: "menubar.rectangle") {
             let coordinator = appDelegate.coordinator
             let calendarService = appDelegate.calendarService
+            let todoService = appDelegate.todoService
 
             Button("Toggle Tray") {
                 coordinator.toggleExpanded()
             }
 
-            Button("Refresh Calendar") {
+            Button("Refresh Data") {
                 calendarService.refresh()
+                todoService.refresh()
             }
 
             Divider()

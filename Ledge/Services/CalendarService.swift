@@ -130,7 +130,11 @@ struct AlertScheduler: Sendable {
 @Observable
 @MainActor
 final class CalendarService {
-    private let eventStore = EKEventStore()
+    private let eventStore: EKEventStore
+
+    init(eventStore: EKEventStore = EKEventStore()) {
+        self.eventStore = eventStore
+    }
 
     private(set) var authorizationStatus: EKAuthorizationStatus = EKEventStore.authorizationStatus(for: .event)
     private(set) var upcomingEvents: [CalendarEventItem] = []

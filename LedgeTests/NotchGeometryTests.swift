@@ -32,10 +32,10 @@ final class NotchGeometryTests: XCTestCase {
 
         XCTAssertTrue(metrics.isFloatingPill)
         XCTAssertEqual(metrics.topInset, 6)
-        XCTAssertEqual(metrics.contentSize(for: .expanded), CGSize(width: 400, height: 180))
+        XCTAssertEqual(metrics.contentSize(for: .expanded), CGSize(width: 400, height: 220))
         XCTAssertGreaterThan(
-            metrics.contentSize(for: .expanded, hasActiveAlert: true, upcomingCount: 3).height,
-            180
+            metrics.contentSize(for: .expanded, hasActiveAlert: true, upcomingCount: 3, todoCount: 4).height,
+            220
         )
     }
 

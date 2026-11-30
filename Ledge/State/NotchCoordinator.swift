@@ -16,7 +16,9 @@ final class NotchCoordinator {
 
     /// Tracks whether an unacknowledged alert (or manual test wing alert) is active.
     private(set) var activeAlertEventID: String?
+    private(set) var activeTodoAlertID: String?
     var hasPlaceholderWingAlert: Bool = false
+    var isEditingTodo: Bool = false
 
     private var peekedAlertEventIDs: Set<String> = []
     private var hoverEnterTask: Task<Void, Never>?
@@ -38,7 +40,19 @@ final class NotchCoordinator {
     }
 
     var collapsedState: NotchState {
-        (activeAlertEventID != nil || hasPlaceholderWingAlert) ? .wingAlert : .idle
+        (activeAlertEventID != nil || activeTodoAlertID != nil || hasPlaceholderWingAlert) ? .wingAlert : .idle
+    }
+
+    /// Updates the coordinator when `TodoService` surfaces or clears a due/overdue reminder.
+    func updateTodoAlert(_ item: TodoItem?) {
+        activeTodoAlertID = item?.id
+        if item != nil {
+            if state == .idle {
+                state = .wingAlert
+            }
+        } else if state == .wingAlert && collapsedState == .idle {
+            state = .idle
+        }
     }
 
     /// Updates the coordinator when `CalendarService` surfaces or clears a `<= 15m` event alert.
@@ -85,7 +99,7 @@ final class NotchCoordinator {
             hoverEnterTask?.cancel()
             hoverEnterTask = nil
 
-            guard state == .expanded, hoverExitTask == nil else { return }
+            guard state == .expanded, !isEditingTodo, hoverExitTask == nil else { return }
             hoverExitTask = Task { [weak self] in
                 guard let self else { return }
                 try? await Task.sleep(for: self.hoverExitDelay)

@@ -29,6 +29,9 @@ final class NotchPanel: NSPanel {
         ignoresMouseEvents = false
     }
 
-    override var canBecomeKey: Bool { false }
+    /// Temporarily enabled when the user clicks the inline `+ Add to-do` field.
+    var allowsKeyWindowFocus: Bool = false
+
+    override var canBecomeKey: Bool { allowsKeyWindowFocus }
     override var canBecomeMain: Bool { false }
 }

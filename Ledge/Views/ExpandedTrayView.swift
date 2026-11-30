@@ -1,10 +1,13 @@
 import SwiftUI
 
-/// Expanded notch tray displaying the active pre-event alert banner and upcoming calendar events.
+/// Expanded notch tray displaying the active pre-event alert banner, upcoming calendar events,
+/// and due/overdue to-do reminders.
 struct ExpandedTrayView: View {
     @Bindable var coordinator: NotchCoordinator
     let calendarService: CalendarService
+    let todoService: TodoService
     let metrics: NotchDisplayMetrics
+    let onKeyFocusChange: (Bool) -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -27,6 +30,7 @@ struct ExpandedTrayView: View {
 
                 Button {
                     calendarService.refresh()
+                    todoService.refresh()
                 } label: {
                     Image(systemName: "arrow.clockwise")
                         .font(.system(size: 11, weight: .medium))
@@ -36,7 +40,7 @@ struct ExpandedTrayView: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .help("Refresh calendar")
+                .help("Refresh calendar and reminders")
             }
 
             Rectangle()
@@ -44,6 +48,15 @@ struct ExpandedTrayView: View {
                 .frame(height: 0.5)
 
             CalendarSectionView(calendarService: calendarService)
+
+            Rectangle()
+                .fill(Color.white.opacity(0.07))
+                .frame(height: 0.5)
+
+            TodoSectionView(
+                todoService: todoService,
+                onKeyFocusChange: onKeyFocusChange
+            )
 
             Spacer(minLength: 0)
         }
