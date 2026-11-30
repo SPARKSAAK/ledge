@@ -1,0 +1,483 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0E62088F029A35E97453AD0B /* NotchCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = C332CC751B901565D3AF8A97 /* NotchCoordinator.swift */; };
+		0ED71F249D35F3214A71C050 /* NotchGeometryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6992FEC4E59CCC6A6D7DEBB4 /* NotchGeometryTests.swift */; };
+		1957603FAA5421D5C7C3CD2C /* NotchPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2785F642A73F2364589AF64 /* NotchPanel.swift */; };
+		306E9355DC71F9CC9DB15E8F /* NotchShape.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC6765C87E9A8652BCE9F9F3 /* NotchShape.swift */; };
+		4A0B5A03F7C5AABC5D676C89 /* ExpandedTrayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95AD8677E1A555C9ACCFF28E /* ExpandedTrayView.swift */; };
+		7B4F1FF9EF5F5CFF3D1B2761 /* ClosedWingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18753257918E6EF1335366E9 /* ClosedWingView.swift */; };
+		C205536B3244AA0608C0DCDE /* CalendarSectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16645E30CBE816599F3BD1D1 /* CalendarSectionView.swift */; };
+		C9169E10D662F77D37113C0B /* CalendarService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF841A54307755613B9E1F67 /* CalendarService.swift */; };
+		D0036465A8DFF8E8420C907E /* NotchContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10AFF2D0DCCB90E616682FB4 /* NotchContainerView.swift */; };
+		DFC6D51D19E31F686CBC7C00 /* NotchWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DCC1EAB5F5DB285B636D051 /* NotchWindowController.swift */; };
+		E412724FCB75AA9F9817FDAD /* LedgeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 424A4DC598E9B15A131C3BFE /* LedgeApp.swift */; };
+		EED4A9143B61FA9566458B81 /* MeetingURLParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 208732E0BFD904A141E75804 /* MeetingURLParserTests.swift */; };
+		F2793A03E1B5F19F71931483 /* AlertSchedulerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB6BDCD576B23B9C2328B2F1 /* AlertSchedulerTests.swift */; };
+		F5817A4ECB1F4E6C03058A72 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0F3F41375BA0F9516BE57A4 /* AppDelegate.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		8E7AE074AD019A7B781E2DDF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A10F5F374B0FE80991E316B4 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DF0E90A6E67540D5C303F996;
+			remoteInfo = Ledge;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		10AFF2D0DCCB90E616682FB4 /* NotchContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchContainerView.swift; sourceTree = "<group>"; };
+		16645E30CBE816599F3BD1D1 /* CalendarSectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarSectionView.swift; sourceTree = "<group>"; };
+		18753257918E6EF1335366E9 /* ClosedWingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClosedWingView.swift; sourceTree = "<group>"; };
+		208732E0BFD904A141E75804 /* MeetingURLParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingURLParserTests.swift; sourceTree = "<group>"; };
+		2DCC1EAB5F5DB285B636D051 /* NotchWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchWindowController.swift; sourceTree = "<group>"; };
+		424A4DC598E9B15A131C3BFE /* LedgeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgeApp.swift; sourceTree = "<group>"; };
+		42F469884A01834A711BC31F /* Ledge.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Ledge.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6992FEC4E59CCC6A6D7DEBB4 /* NotchGeometryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchGeometryTests.swift; sourceTree = "<group>"; };
+		95AD8677E1A555C9ACCFF28E /* ExpandedTrayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpandedTrayView.swift; sourceTree = "<group>"; };
+		BC6765C87E9A8652BCE9F9F3 /* NotchShape.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchShape.swift; sourceTree = "<group>"; };
+		BF841A54307755613B9E1F67 /* CalendarService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarService.swift; sourceTree = "<group>"; };
+		C0F3F41375BA0F9516BE57A4 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		C332CC751B901565D3AF8A97 /* NotchCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchCoordinator.swift; sourceTree = "<group>"; };
+		D2785F642A73F2364589AF64 /* NotchPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchPanel.swift; sourceTree = "<group>"; };
+		D329F611440C7946D9B1EC3C /* LedgeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LedgeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		FB6BDCD576B23B9C2328B2F1 /* AlertSchedulerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertSchedulerTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		01D9237B2856DF12DA6FD2C5 /* Window */ = {
+			isa = PBXGroup;
+			children = (
+				D2785F642A73F2364589AF64 /* NotchPanel.swift */,
+				BC6765C87E9A8652BCE9F9F3 /* NotchShape.swift */,
+				2DCC1EAB5F5DB285B636D051 /* NotchWindowController.swift */,
+			);
+			path = Window;
+			sourceTree = "<group>";
+		};
+		0A66575B25C365102DEF062E /* Ledge */ = {
+			isa = PBXGroup;
+			children = (
+				28CDD531CFA3785E5D3702A5 /* App */,
+				437A04A0E79D4095289F3270 /* Services */,
+				0B092E64E112DDC4E07E962D /* State */,
+				3BC6549707662006C0386996 /* Views */,
+				01D9237B2856DF12DA6FD2C5 /* Window */,
+			);
+			path = Ledge;
+			sourceTree = "<group>";
+		};
+		0B092E64E112DDC4E07E962D /* State */ = {
+			isa = PBXGroup;
+			children = (
+				C332CC751B901565D3AF8A97 /* NotchCoordinator.swift */,
+			);
+			path = State;
+			sourceTree = "<group>";
+		};
+		28CDD531CFA3785E5D3702A5 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				C0F3F41375BA0F9516BE57A4 /* AppDelegate.swift */,
+				424A4DC598E9B15A131C3BFE /* LedgeApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		3BC6549707662006C0386996 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				16645E30CBE816599F3BD1D1 /* CalendarSectionView.swift */,
+				18753257918E6EF1335366E9 /* ClosedWingView.swift */,
+				95AD8677E1A555C9ACCFF28E /* ExpandedTrayView.swift */,
+				10AFF2D0DCCB90E616682FB4 /* NotchContainerView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		437A04A0E79D4095289F3270 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				BF841A54307755613B9E1F67 /* CalendarService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		9C4F1CE52B8C29B20CC9C5B0 = {
+			isa = PBXGroup;
+			children = (
+				0A66575B25C365102DEF062E /* Ledge */,
+				CE9B8D71174C07CC7B18BD2E /* LedgeTests */,
+				A7A332F1CB7D9847F8A958DC /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A7A332F1CB7D9847F8A958DC /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				42F469884A01834A711BC31F /* Ledge.app */,
+				D329F611440C7946D9B1EC3C /* LedgeTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CE9B8D71174C07CC7B18BD2E /* LedgeTests */ = {
+			isa = PBXGroup;
+			children = (
+				FB6BDCD576B23B9C2328B2F1 /* AlertSchedulerTests.swift */,
+				208732E0BFD904A141E75804 /* MeetingURLParserTests.swift */,
+				6992FEC4E59CCC6A6D7DEBB4 /* NotchGeometryTests.swift */,
+			);
+			path = LedgeTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		115B78CC97546F494A8F931E /* LedgeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 107BCE0477FEA7C1DCE723F2 /* Build configuration list for PBXNativeTarget "LedgeTests" */;
+			buildPhases = (
+				7EEB4C94671C6B03821CBD0C /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B6FAFE10659176811A87BD24 /* PBXTargetDependency */,
+			);
+			name = LedgeTests;
+			packageProductDependencies = (
+			);
+			productName = LedgeTests;
+			productReference = D329F611440C7946D9B1EC3C /* LedgeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		DF0E90A6E67540D5C303F996 /* Ledge */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 39A182047E84172EF7D4CA05 /* Build configuration list for PBXNativeTarget "Ledge" */;
+			buildPhases = (
+				3395479396869F9D3A89FFC2 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Ledge;
+			packageProductDependencies = (
+			);
+			productName = Ledge;
+			productReference = 42F469884A01834A711BC31F /* Ledge.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A10F5F374B0FE80991E316B4 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					115B78CC97546F494A8F931E = {
+						ProvisioningStyle = Automatic;
+					};
+					DF0E90A6E67540D5C303F996 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 98D5E62D9732989CF7B9F976 /* Build configuration list for PBXProject "Ledge" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 9C4F1CE52B8C29B20CC9C5B0;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A7A332F1CB7D9847F8A958DC /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				DF0E90A6E67540D5C303F996 /* Ledge */,
+				115B78CC97546F494A8F931E /* LedgeTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3395479396869F9D3A89FFC2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F5817A4ECB1F4E6C03058A72 /* AppDelegate.swift in Sources */,
+				C205536B3244AA0608C0DCDE /* CalendarSectionView.swift in Sources */,
+				C9169E10D662F77D37113C0B /* CalendarService.swift in Sources */,
+				7B4F1FF9EF5F5CFF3D1B2761 /* ClosedWingView.swift in Sources */,
+				4A0B5A03F7C5AABC5D676C89 /* ExpandedTrayView.swift in Sources */,
+				E412724FCB75AA9F9817FDAD /* LedgeApp.swift in Sources */,
+				D0036465A8DFF8E8420C907E /* NotchContainerView.swift in Sources */,
+				0E62088F029A35E97453AD0B /* NotchCoordinator.swift in Sources */,
+				1957603FAA5421D5C7C3CD2C /* NotchPanel.swift in Sources */,
+				306E9355DC71F9CC9DB15E8F /* NotchShape.swift in Sources */,
+				DFC6D51D19E31F686CBC7C00 /* NotchWindowController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7EEB4C94671C6B03821CBD0C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F2793A03E1B5F19F71931483 /* AlertSchedulerTests.swift in Sources */,
+				EED4A9143B61FA9566458B81 /* MeetingURLParserTests.swift in Sources */,
+				0ED71F249D35F3214A71C050 /* NotchGeometryTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B6FAFE10659176811A87BD24 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DF0E90A6E67540D5C303F996 /* Ledge */;
+			targetProxy = 8E7AE074AD019A7B781E2DDF /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		017FC7235D11F1683A4BABAE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = targeted;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		32651B99E84B7D4566B98DA3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Ledge/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.aakaash.Ledge;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		35F41DC33B1218AD7ABA1F22 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = targeted;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		4CA99E63E5F4BFA041F962A8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Ledge/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.aakaash.Ledge;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		5B883FEC8570A0D5F12C115E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.aakaash.LedgeTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Ledge.app/Contents/MacOS/Ledge";
+			};
+			name = Release;
+		};
+		95358D79EF6DA1F10BB5A16A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.aakaash.LedgeTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Ledge.app/Contents/MacOS/Ledge";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		107BCE0477FEA7C1DCE723F2 /* Build configuration list for PBXNativeTarget "LedgeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				95358D79EF6DA1F10BB5A16A /* Debug */,
+				5B883FEC8570A0D5F12C115E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		39A182047E84172EF7D4CA05 /* Build configuration list for PBXNativeTarget "Ledge" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				32651B99E84B7D4566B98DA3 /* Debug */,
+				4CA99E63E5F4BFA041F962A8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		98D5E62D9732989CF7B9F976 /* Build configuration list for PBXProject "Ledge" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				35F41DC33B1218AD7ABA1F22 /* Debug */,
+				017FC7235D11F1683A4BABAE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A10F5F374B0FE80991E316B4 /* Project object */;
+}

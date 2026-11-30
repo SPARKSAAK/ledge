@@ -1,0 +1,55 @@
+name: Ledge
+options:
+  bundleIdPrefix: com.aakaash
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: targeted
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    CODE_SIGN_STYLE: Automatic
+    CODE_SIGN_IDENTITY: "-"
+    ENABLE_HARDENED_RUNTIME: false
+
+targets:
+  Ledge:
+    type: application
+    platform: macOS
+    sources:
+      - path: Ledge
+        excludes:
+          - Resources/Info.plist
+    info:
+      path: Ledge/Resources/Info.plist
+      properties:
+        CFBundleName: Ledge
+        CFBundleDisplayName: Ledge
+        CFBundleIdentifier: com.aakaash.Ledge
+        CFBundleShortVersionString: "0.1.0"
+        CFBundleVersion: "1"
+        LSMinimumSystemVersion: "14.0"
+        LSUIElement: true
+        NSCalendarsFullAccessUsageDescription: "Ledge displays your upcoming meetings and 15-minute pre-event alerts in the notch."
+        NSCalendarsUsageDescription: "Ledge displays your upcoming meetings and 15-minute pre-event alerts in the notch."
+        NSPrincipalClass: NSApplication
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aakaash.Ledge
+        GENERATE_INFOPLIST_FILE: NO
+        COMBINE_HIDPI_IMAGES: YES
+
+  LedgeTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: LedgeTests
+    dependencies:
+      - target: Ledge
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aakaash.LedgeTests
+        GENERATE_INFOPLIST_FILE: YES
